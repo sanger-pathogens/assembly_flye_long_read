@@ -8,7 +8,6 @@ nextflow_process {
 
         when {
             params {
-                barcode = "barcode01"
                 sample_id = "sub_test"
                 trimmed_fastq = "./tests/test_data/trimmed.fastq.gz"
                 assembly = "./tests/test_data/assembly.fasta"
@@ -19,7 +18,7 @@ nextflow_process {
             }
             process {
                 """
-                input[0] = tuple params.barcode, params.sample_id, file(params.trimmed_fastq), file(params.assembly), file(params.info), file(params.gfa), file(params.gv)
+                input[0] = tuple params.sample_id, file(params.trimmed_fastq), file(params.assembly), file(params.info), file(params.gfa), file(params.gv)
                 input[1] = file(params.sam)
                 """
             }
