@@ -1,11 +1,11 @@
 process MEDAKA_CPU {
     container  "/software/pathogen/images/medaka-1.7.2--py38h6239ad4_1.simg"
     input:
-	tuple val(barcode), val(sample), path(trimmed_fastq), path(draft)
+	tuple val(sample), path(trimmed_fastq), path(draft)
 
 
 	output:
-	tuple val(barcode), path(trimmed_fastq), val(sample), path(output), emit: medaka_out
+	tuple path(trimmed_fastq), val(sample), path(output), emit: medaka_out
 
 	script:
     output = "${sample}.consensus.fasta"
