@@ -8,14 +8,13 @@ nextflow_process {
 
         when {
             params {
-                barcode = "barcode01"
                 sample_id = "sub_test"
                 reads = "./tests/test_data/sub_read.fastq.gz"
                 gsize = "2.8m"
             }
             process {
                 """
-                input[0] = tuple params.barcode, params.sample_id ,file(params.reads),  params.gsize
+                input[0] = tuple params.sample_id ,file(params.reads),  params.gsize
                 """
             }
         }
