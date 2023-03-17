@@ -22,8 +22,6 @@ nextflow_pipeline {
         when {
             params {
                 manifest = "./manifest.csv"
-                //results_dir = "${outputDir}"
-                //sub_test = true
             }
         }
 
