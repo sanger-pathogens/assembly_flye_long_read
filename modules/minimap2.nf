@@ -7,10 +7,7 @@ process MINIMAP2 {
 		path(output), emit: minimap2_sam
         
 	script:
-
-	prefix="flye"
-	raconv="racon"
-	output="${prefix}_${sample_id}.gfa.sam"
+	output="minimap2_${sample_id}.gfa.sam"
 
 	"""
 	minimap2 -t ${params.racon_threads} -ax map-ont ${assembly} ${trimmed_fastq} > ${output}
