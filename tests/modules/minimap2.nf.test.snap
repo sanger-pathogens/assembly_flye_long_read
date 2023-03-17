@@ -1,0 +1,12 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "minimap2_sam": [
+                    "flye_sub_test.gfa.sam:md5,75ccd7ea5cb26827d4c85c0ccbf15eda"
+                ]
+            }
+        ],
+        "timestamp": "2023-03-16T16:52:53+0000"
+    }
+}

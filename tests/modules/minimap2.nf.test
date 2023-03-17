@@ -1,0 +1,33 @@
+nextflow_process {
+
+    name "Test Process MINIMAP2"
+    script "modules/minimap2.nf"
+    process "MINIMAP2"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                barcode = "barcode01"
+                sample_id = "sub_test"
+                trimmed_fastq = "./tests/test_data/trimmed.fastq.gz"
+                assembly = "./tests/test_data/assembly.fasta"
+                info= "./tests/test_data/assembly_info.txt"
+                gfa= "./tests/test_data/assembly_graph.gfa"
+                gv= "./tests/test_data/assembly_graph.gv"
+            }
+            process {
+                """
+                input[0] = tuple params.barcode, params.sample_id, file(params.trimmed_fastq), file(params.assembly), file(params.info), file(params.gfa), file(params.gv)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out).match()
+        }
+
+    }
+
+}
