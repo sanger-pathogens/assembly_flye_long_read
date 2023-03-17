@@ -24,7 +24,7 @@ workflow {
     manifest_ch = Channel.fromPath(params.manifest)
 
     fastq_path_ch = manifest_ch.splitCsv(header: true, sep: ',')
-            .map{ row -> tuple(row.barcode, row.sample_id, file(row.long_fastq), row.genome_size) }
+            .map{ row -> tuple(row.sample_id, file(row.long_fastq), row.genome_size) }
 
   NANOQ(fastq_path_ch)
 
