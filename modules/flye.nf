@@ -4,10 +4,10 @@ process FLYE {
 	publishDir "${params.results_dir}/${sample_id}/2_assembly",  mode: 'copy', pattern: 'flye.log', saveAs: { filename -> "${sample_id}_$filename" }
 
 	input:
-	tuple val(barcode), val(sample_id), path(trimmed_fastq), val(genome_size)
+	tuple val(sample_id), path(trimmed_fastq), val(genome_size)
 
 	output:
-	tuple val(barcode), val(sample_id), path(trimmed_fastq), path("assembly.fasta"), path("assembly_info.txt"), path("assembly_graph.gfa"), path("assembly_graph.gv"), emit: assembly_out
+	tuple val(sample_id), path(trimmed_fastq), path("assembly.fasta"), path("assembly_info.txt"), path("assembly_graph.gfa"), path("assembly_graph.gv"), emit: assembly_out
 	path("flye.log")
 	script:
 	"""
