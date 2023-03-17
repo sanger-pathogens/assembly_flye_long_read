@@ -1,0 +1,17 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "filtered_fastq": [
+                    [
+                        "barcode01",
+                        "test_one",
+                        "test_one_filtered.fastq:md5,0bdb81c18e22f003241d9f2744d8a534",
+                        "2.8m"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2023-03-16T16:21:25+0000"
+    }
+}
