@@ -1,0 +1,20 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "assembly_out": [
+                    [
+                        "barcode01",
+                        "sub_test",
+                        "trimmed.fastq.gz:md5,ec19b33f7b01702b387f589cbdc73e0a",
+                        "assembly.fasta:md5,5d39fa13b0ca81504a8d7ef233c34c58",
+                        "assembly_info.txt:md5,a8a812db521ebc9d4361ec73de3b6e84",
+                        "assembly_graph.gfa:md5,16041b5bae48dfd43fa8eee3ab6032f9",
+                        "assembly_graph.gv:md5,68970479328ab9ceeb0b3784ba61b6ea"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2023-03-16T16:45:50+0000"
+    }
+}
