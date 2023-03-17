@@ -3,7 +3,7 @@ process NANOQ {
 	input:
 		tuple val(sample_id), path(long_fastq), val(genome_size)
 	output:
-		tuple val(sample_id), path("*filtered.fastq"), val(genome_size), emit: filtered_fastq
+		tuple val(sample_id), path(output), val(genome_size), emit: filtered_fastq
 
 	script:
 	output = "${sample_id}_filtered.fastq"
