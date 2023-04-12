@@ -1,8 +1,7 @@
 process RACON_CPU {
-    container  "/software/pathogen/images/racon-1.3.3--he860b03_1.simg"
+    container  "/software/pathogen/images/racon-1.3.3--he860b03_1.simg"	
     input:
-		tuple val(sample_id), path(trimmed_fastq), path(assembly), path(info), path(gfa), path(gv)
-		path(mapped_sam)
+		tuple val(sample_id), path(trimmed_fastq), path(assembly), path(info), path(gfa), path(gv), path(mapped_sam)
 
 	output:
 		tuple val(sample_id), path(trimmed_fastq),  path(output), emit: polished_racon
