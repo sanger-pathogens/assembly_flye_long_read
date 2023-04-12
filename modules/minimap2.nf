@@ -4,10 +4,12 @@ process MINIMAP2 {
 		tuple val(sample_id), path(trimmed_fastq), path(assembly), path(info), path(gfa), path(gv)
 
 	output:
-		path(output), emit: minimap2_sam
+		tuple val(sample_id), path(trimmed_fastq), path(assembly), path(info), path(gfa), path(gv), path(output), emit: minimap2_sam
         
 	script:
-	output="minimap2_${sample_id}.gfa.sam"
+
+	prefix="flye"
+	output="${prefix}_${sample_id}.gfa.sam"
 
 	"""
 	minimap2 -t ${params.racon_threads} -ax map-ont ${assembly} ${trimmed_fastq} > ${output}
