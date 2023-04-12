@@ -6,6 +6,7 @@ include { FLYE    } from './modules/flye.nf'
 include { MINIMAP2 } from './modules/minimap2.nf'
 include { RACON_CPU    } from './modules/racon.nf'
 include { MEDAKA_CPU    } from './modules/medaka.nf'
+include { QUAST; SUMMARY } from './modules/quast.nf'
 
 def printHelp() {
     log.info """
@@ -21,10 +22,12 @@ def printHelp() {
 
 workflow {
 
-    manifest_ch = Channel.fromPath(params.manifest)
+  manifest_ch = Channel.fromPath(params.manifest)
 
-    fastq_path_ch = manifest_ch.splitCsv(header: true, sep: ',')
-            .map{ row -> tuple(row.sample_id, file(row.long_fastq), row.genome_size) }
+  fastq_path_ch = manifest_ch.splitCsv(header: true, sep: ',')
+        .map{ row -> tuple(row.sample_id, file(row.long_fastq), row.genome_size) }
+
+  manifest_ch.first().copyTo("${params.results_dir}/${workflow.runName}/submitted_manifest.csv")
 
   NANOQ(fastq_path_ch)
 
@@ -34,7 +37,11 @@ workflow {
 
   MINIMAP2(FLYE.out.assembly_out)
 
-  RACON_CPU(FLYE.out.assembly_out, MINIMAP2.out.minimap2_sam)
+  RACON_CPU(MINIMAP2.out.minimap2_sam)
 
   MEDAKA_CPU(RACON_CPU.out.polished_racon)
+
+  QUAST(MEDAKA_CPU.out.medaka_out)
+
+  SUMMARY(QUAST.out.quast_out.collect())
 }
