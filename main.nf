@@ -89,10 +89,17 @@ workflow {
   Channel.fromPath( manifest ).first().copyTo("${params.results_dir}/${workflow.runName}/submitted_manifest.csv")
 
   INPUT_CHECK(manifest)
+  
+  if (params.trimmer == "nanoq") {
+    NANOQ(INPUT_CHECK.out.long_fastq)
+    
+    FLYE(NANOQ.out.filtered_fastq)
+  }
+  if (params.trimmer == "chopper") {
+    CHOPPER(INPUT_CHECK.out.long_fastq)
 
-  NANOQ(INPUT_CHECK.out.long_fastq)
-
-  FLYE(NANOQ.out.filtered_fastq)
+    FLYE(CHOPPER.out.filtered_fastq)
+  }
 
   MINIMAP2(FLYE.out.assembly_out)
 
