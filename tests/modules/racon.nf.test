@@ -18,8 +18,7 @@ nextflow_process {
             }
             process {
                 """
-                input[0] = tuple params.sample_id, file(params.trimmed_fastq), file(params.assembly), file(params.info), file(params.gfa), file(params.gv)
-                input[1] = file(params.sam)
+                input[0] = tuple params.meta, file(params.trimmed_fastq), file(params.assembly), file(params.info), file(params.gfa), file(params.gv), file(params.sam)
                 """
             }
         }
