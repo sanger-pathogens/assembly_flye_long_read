@@ -1,12 +1,12 @@
 process NANOQ {
 	container  "${params.singularity_image_dir}nanoq-0.10.0.sif"
 	input:
-		tuple val(sample_id), path(long_fastq), val(genome_size)
+		tuple val(meta), path(long_fastq)
 	output:
-		tuple val(sample_id), path("*filtered.fastq"), val(genome_size), emit: filtered_fastq
+		tuple val(meta), path(output), emit: filtered_fastq
 
 	script:
-	output = "${sample_id}_filtered.fastq"
+	output = "${meta.ID}_filtered.fastq"
 	"""
 	nanoq -i ${long_fastq} -l 1000 -q 8 > ${output}
 	"""
