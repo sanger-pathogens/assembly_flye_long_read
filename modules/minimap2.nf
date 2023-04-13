@@ -12,6 +12,6 @@ process MINIMAP2 {
 	output="${prefix}_${meta.ID}.gfa.sam"
 
 	"""
-	minimap2 -t ${params.racon_threads} -ax map-ont ${assembly} ${trimmed_fastq} > ${output}
+	minimap2 -t ${params.polishing_threads} -ax map-ont ${assembly} ${trimmed_fastq} > ${output}
 	"""
 }
