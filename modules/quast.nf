@@ -4,7 +4,7 @@ process QUAST {
 	publishDir "${params.results_dir}/${workflow.runName}/${sample_id}",  mode: 'copy', pattern: "${report_txt}", saveAs: { filename -> "quast_report" }
 
     input:
-	tuple val(sample_id), path(consensus)
+	tuple val(meta), path(consensus)
 
 
 	output:
@@ -13,7 +13,7 @@ process QUAST {
 
 	script:
 
-    output = "${sample_id}_assembly_stats"
+    output = "${meta.ID}_assembly_stats"
 	report_path = "${output}/transposed_report.tsv"
 	report_txt = "${output}/report.txt"
 

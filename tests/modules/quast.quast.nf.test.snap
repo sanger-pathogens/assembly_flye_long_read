@@ -1,0 +1,15 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "text_report": [
+                    "report.txt:md5,4b1ecf751c8dece1f03e975dea48967e"
+                ],
+                "quast_out": [
+                    "transposed_report.tsv:md5,d3985d6bc525f61fc100cb8736da5cf5"
+                ]
+            }
+        ],
+        "timestamp": "2023-04-13T11:25:08+0000"
+    }
+}

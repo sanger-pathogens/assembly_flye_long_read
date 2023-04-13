@@ -8,12 +8,11 @@ nextflow_process {
 
         when {
             params {
-                sample_id = "sub_test"
-                consensus = ".tests/test_data/sub_test_consensus.fastq"
+                consensus = "tests/test_data/sub_test_consensus.fasta"
             }
             process {
                 """
-                input[0] = tuple params.sample_id, file(params.consensus)
+                input[0] = [['ID':'sub_test', 'genome_size':'2.8M'], file(params.consensus)]
                 """
             }
         }

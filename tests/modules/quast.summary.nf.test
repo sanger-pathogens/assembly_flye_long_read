@@ -8,7 +8,7 @@ nextflow_process {
 
         when {
             params {
-                report = "./tests/test_data/transposed_report001.tsv"
+                report = "tests/test_data/transposed_report001.tsv"
             }
             process {
                 """
