@@ -1,4 +1,5 @@
 process NANOQ {
+	label 'process_medium'
 	container  "${params.singularity_image_dir}nanoq-0.10.0.sif"
 	input:
 		tuple val(meta), path(long_fastq)
