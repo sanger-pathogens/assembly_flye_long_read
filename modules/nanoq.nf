@@ -1,6 +1,6 @@
 process NANOQ {
 	label 'process_medium'
-	container  "${params.singularity_image_dir}nanoq-0.10.0.sif"
+	container  "software/pathogen/images/nanoq-0.10.0--hec16e2b_0.simg"
 	input:
 		tuple val(meta), path(long_fastq)
 	output:
