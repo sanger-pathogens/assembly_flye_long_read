@@ -8,13 +8,11 @@ nextflow_process {
 
         when {
             params {
-                meta = "[ID:sub_test, genome_size:2.8M]"
                 reads = "./tests/test_data/trimmed.fastq.gz"
-                gsize = "2.8m"
             }
             process {
                 """
-                input[0] = tuple params.meta ,file(params.reads)
+                input[0] = [['ID':'sub_test', 'genome_size':'2.8M'], file(params.reads)]
                 """
             }
         }

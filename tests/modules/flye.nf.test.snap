@@ -4,17 +4,19 @@
             {
                 "assembly_out": [
                     [
-                        "barcode01",
-                        "sub_test",
+                        {
+                            "ID": "sub_test",
+                            "genome_size": "2.8M"
+                        },
                         "trimmed.fastq.gz:md5,ec19b33f7b01702b387f589cbdc73e0a",
-                        "assembly.fasta:md5,5d39fa13b0ca81504a8d7ef233c34c58",
-                        "assembly_info.txt:md5,a8a812db521ebc9d4361ec73de3b6e84",
-                        "assembly_graph.gfa:md5,16041b5bae48dfd43fa8eee3ab6032f9",
-                        "assembly_graph.gv:md5,68970479328ab9ceeb0b3784ba61b6ea"
+                        "assembly.fasta:md5,606145b5498bc8b818dfcee59eacc64f",
+                        "assembly_info.txt:md5,fdf66dddce2c3bd865db7fda81983fbb",
+                        "assembly_graph.gfa:md5,4f2930add05a70c17fa4d71f05edd5ab",
+                        "assembly_graph.gv:md5,c0c9b62cfedbd3382e732cbfd38650eb"
                     ]
                 ]
             }
         ],
-        "timestamp": "2023-03-16T16:45:50+0000"
+        "timestamp": "2023-04-13T16:05:12+0000"
     }
 }
