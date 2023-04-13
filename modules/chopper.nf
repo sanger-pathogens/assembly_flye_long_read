@@ -1,6 +1,6 @@
 process CHOPPER {
 	label 'process_medium'
-	container  "software/pathogen/images/chopper-0.5.0--hd03093a_0.simg"
+	container  "/software/pathogen/images/chopper-0.5.0--hd03093a_0.simg"
     publishDir "${params.results_dir}/${workflow.runName}/${meta.ID}/",  mode: 'copy', pattern: "${trim_count}"
 
 	input:
@@ -13,6 +13,6 @@ process CHOPPER {
 	output = "${meta.ID}_filtered.fastq"
     trim_count = "${meta.ID}_removed_reads.txt"
 	"""
-	gunzip -c ${long_fastq} | nanoq -l 1000 -q 8 > ${output} 2> ${trim_count}
+	gunzip -c ${long_fastq} | chopper -l 1000 -q 8 > ${output} 2> ${trim_count}
 	"""
 }
