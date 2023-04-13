@@ -14,7 +14,7 @@ nextflow_process {
             }
             process {
                 """
-                input[0] = tuple params.meta ,file(params.reads),  file(params.racon_draft)
+                input[0] = [['ID':'sub_test', 'genome_size':'2.8M'], file(params.reads),  file(params.racon_draft)]
                 """
             }
         }
