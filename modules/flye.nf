@@ -1,4 +1,5 @@
 process FLYE {
+	label 'process_high'
     container  "/software/pathogen/images/flye-2.9.1--py310h590eda1_0.simg"
 	publishDir "${params.results_dir}/${workflow.runName}/${meta.ID}/draft_assembly/",  mode: 'copy', pattern: "${outdir}/assembly*", saveAs: { filename -> "${meta.ID}_draft.fasta" }
 	publishDir "${params.results_dir}/${workflow.runName}/${meta.ID}/draft_assembly/",  mode: 'copy', pattern: "${outdir}/flye.log", saveAs: { filename -> "${meta.ID}_draft_log.txt" }
