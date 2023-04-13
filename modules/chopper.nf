@@ -1,4 +1,4 @@
-process NANOQ {
+process CHOPPER {
 	label 'process_medium'
 	container  "software/pathogen/images/chopper-0.5.0--hd03093a_0.simg"
     publishDir "${params.results_dir}/${workflow.runName}/${meta.ID}/",  mode: 'copy', pattern: "${trim_count}"
