@@ -10,6 +10,6 @@ process RACON_CPU {
 	output="racon_${meta.ID}.fasta"
 
 	"""
-	racon ${params.racon_args} -t ${params.racon_threads} ${trimmed_fastq} ${mapped_sam} ${assembly} --include-unpolished > ${output}
+	racon ${params.racon_args} -t ${params.polishing_threads} ${trimmed_fastq} ${mapped_sam} ${assembly} --include-unpolished > ${output}
 	"""
 }
