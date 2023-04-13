@@ -4,6 +4,7 @@
 // MODULES
 //
 include { NANOQ          } from './modules/nanoq.nf'
+include { CHOPPER        } from './modules/chopper.nf'
 include { FLYE           } from './modules/flye.nf'
 include { MINIMAP2       } from './modules/minimap2.nf'
 include { RACON_CPU      } from './modules/racon.nf'
