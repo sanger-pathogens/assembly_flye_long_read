@@ -8,7 +8,6 @@ nextflow_process {
 
         when {
             params {
-                meta = "[ID:sub_test, genome_size:2.8M]"
                 trimmed_fastq = "./tests/test_data/trimmed.fastq.gz"
                 assembly = "./tests/test_data/assembly.fasta"
                 info= "./tests/test_data/assembly_info.txt"
@@ -17,7 +16,7 @@ nextflow_process {
             }
             process {
                 """
-                input[0] = tuple params.meta, file(params.trimmed_fastq), file(params.assembly), file(params.info), file(params.gfa), file(params.gv)
+                input[0] = [['ID':'sub_test', 'genome_size':'2.8M'], file(params.trimmed_fastq), file(params.assembly), file(params.info), file(params.gfa), file(params.gv)]
                 """
             }
         }

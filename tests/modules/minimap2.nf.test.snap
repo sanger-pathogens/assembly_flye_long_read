@@ -3,10 +3,21 @@
         "content": [
             {
                 "minimap2_sam": [
-                    "flye_sub_test.gfa.sam:md5,75ccd7ea5cb26827d4c85c0ccbf15eda"
+                    [
+                        {
+                            "ID": "sub_test",
+                            "genome_size": "2.8M"
+                        },
+                        "trimmed.fastq.gz:md5,ec19b33f7b01702b387f589cbdc73e0a",
+                        "assembly.fasta:md5,5d39fa13b0ca81504a8d7ef233c34c58",
+                        "assembly_info.txt:md5,a8a812db521ebc9d4361ec73de3b6e84",
+                        "assembly_graph.gfa:md5,16041b5bae48dfd43fa8eee3ab6032f9",
+                        "assembly_graph.gv:md5,68970479328ab9ceeb0b3784ba61b6ea",
+                        "flye_sub_test.gfa.sam:md5,75ccd7ea5cb26827d4c85c0ccbf15eda"
+                    ]
                 ]
             }
         ],
-        "timestamp": "2023-03-16T16:52:53+0000"
+        "timestamp": "2023-04-13T16:17:10+0000"
     }
 }
