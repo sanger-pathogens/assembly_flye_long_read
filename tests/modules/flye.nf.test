@@ -1,0 +1,27 @@
+nextflow_process {
+
+    name "Test Process FLYE"
+    script "modules/flye.nf"
+    process "FLYE"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                reads = "./tests/test_data/trimmed.fastq.gz"
+            }
+            process {
+                """
+                input[0] = [['ID':'sub_test', 'genome_size':'2.8M'], file(params.reads)]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out).match()
+        }
+
+    }
+
+}
