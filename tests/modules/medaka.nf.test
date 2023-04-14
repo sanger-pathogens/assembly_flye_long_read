@@ -1,0 +1,29 @@
+nextflow_process {
+
+    name "Test Process MEDAKA_CPU"
+    script "modules/medaka.nf"
+    process "MEDAKA_CPU"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                meta = "[ID:sub_test, genome_size:2.8M]"
+                reads = "./tests/test_data/trimmed.fastq.gz"
+                racon_draft = "./tests/test_data/flye_racon_sub_test.fasta"
+            }
+            process {
+                """
+                input[0] = [['ID':'sub_test', 'genome_size':'2.8M'], file(params.reads),  file(params.racon_draft)]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out).match()
+        }
+
+    }
+
+}
