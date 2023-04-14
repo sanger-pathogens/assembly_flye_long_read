@@ -1,0 +1,22 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "assembly_out": [
+                    [
+                        {
+                            "ID": "sub_test",
+                            "genome_size": "2.8M"
+                        },
+                        "trimmed.fastq.gz:md5,ec19b33f7b01702b387f589cbdc73e0a",
+                        "assembly.fasta:md5,606145b5498bc8b818dfcee59eacc64f",
+                        "assembly_info.txt:md5,fdf66dddce2c3bd865db7fda81983fbb",
+                        "assembly_graph.gfa:md5,4f2930add05a70c17fa4d71f05edd5ab",
+                        "assembly_graph.gv:md5,c0c9b62cfedbd3382e732cbfd38650eb"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2023-04-13T16:05:12+0000"
+    }
+}

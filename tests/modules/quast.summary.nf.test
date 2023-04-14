@@ -1,0 +1,27 @@
+nextflow_process {
+
+    name "Test Process SUMMARY"
+    script "modules/quast.nf"
+    process "SUMMARY"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                report = "tests/test_data/transposed_report001.tsv"
+            }
+            process {
+                """
+                input[0] = file(params.report)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out).match()
+        }
+
+    }
+
+}

@@ -1,0 +1,27 @@
+nextflow_process {
+
+    name "Test Process QUAST"
+    script "modules/quast.nf"
+    process "QUAST"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                consensus = "tests/test_data/sub_test_consensus.fasta"
+            }
+            process {
+                """
+                input[0] = [['ID':'sub_test', 'genome_size':'2.8M'], file(params.consensus)]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out).match()
+        }
+
+    }
+
+}
