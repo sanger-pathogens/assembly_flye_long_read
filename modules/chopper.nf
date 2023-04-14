@@ -13,6 +13,6 @@ process CHOPPER {
 	output = "${meta.ID}_filtered.fastq"
     trim_count = "${meta.ID}_removed_reads.txt"
 	"""
-	gunzip -c ${long_fastq} | chopper -l 1000 -q 8 > ${output} 2> ${trim_count}
+	gunzip -c ${long_fastq} | chopper -l ${params.min_length} -q 8 > ${output} 2> ${trim_count}
 	"""
 }
