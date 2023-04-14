@@ -1,0 +1,19 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "polished_racon": [
+                    [
+                        {
+                            "ID": "sub_test",
+                            "genome_size": "2.8M"
+                        },
+                        "trimmed.fastq.gz:md5,ec19b33f7b01702b387f589cbdc73e0a",
+                        "racon_sub_test.fasta:md5,0d27dc9776e70ba4a2f20b6420a10d01"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2023-04-13T16:23:36+0000"
+    }
+}
