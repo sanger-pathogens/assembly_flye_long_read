@@ -1,0 +1,21 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "filtered_fastq": [
+                    [
+                        {
+                            "ID": "sub_test",
+                            "genome_size": "2.8M"
+                        },
+                        "sub_test_filtered.fastq:md5,e909753ae6a75922590dacc75c204d68"
+                    ]
+                ],
+                "trimmed_count": [
+                    "sub_test_removed_reads.txt:md5,dc7ee9a9224a4eac1ba10ceb6046c863"
+                ]
+            }
+        ],
+        "timestamp": "2023-04-13T15:42:41+0000"
+    }
+}
