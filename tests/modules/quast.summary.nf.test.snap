@@ -1,0 +1,12 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "summary_out": [
+                    "quast_summary.tsv:md5,516e231a73a03b419593d9a1ba0c9823"
+                ]
+            }
+        ],
+        "timestamp": "2023-04-13T11:31:55+0000"
+    }
+}
