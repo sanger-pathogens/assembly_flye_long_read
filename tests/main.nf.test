@@ -1,16 +1,16 @@
-//def testData = new File("tests/test_data")
-//// def inputs = new File(testData, "inputs")
-//def outputs = new File(testData, "results")
-//
-//def verifyOutputs = { outputDir, pipeline_option ->
-//    def expectedDir = new File(outputs, pipeline_option)
-//    def actualDir = new File(outputDir)
-//
-//    println "\nPipeline run complete\nComparing `${expectedDir}` and `${actualDir}`..."
-//
-//    assert Compare.dirsConform(expectedDir, actualDir, HelminthCompare.&compare) :
-//        "The pipeline output didn't match the expected output (generated in a previous pipeline run). See stderr for a more verbose report"
-//}
+def testData = new File("tests/test_data")
+def outputs = new File(testData, "results")
+
+def verifyOutputs = { outputDir, pipeline_option ->
+    def expectedDir = new File(outputs, pipeline_option)
+    def actualDir = new File(outputDir)
+
+
+    println "\nPipeline run complete\nComparing `${expectedDir}` and `${actualDir}`..."
+
+    assert Compare.dirsConform(expectedDir, actualDir, LongFlyeCompare.&compare) :
+        "The pipeline output didn't match the expected output (generated in a previous pipeline run). See stderr for a more verbose report"
+}
 
 nextflow_pipeline {
 
@@ -21,13 +21,16 @@ nextflow_pipeline {
 
         when {
             params {
-                manifest = "./manifest.csv"
+                manifest = "./tests/test_data/test_manifest.csv"
+                results_dir = "${outputDir}"
+                trimmer = "chopper"
+                test = true
             }
         }
 
         then {
-            
             assert workflow.success
+            verifyOutputs("${outputDir}", "output")
         }
 
     }

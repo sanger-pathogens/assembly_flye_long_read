@@ -1,0 +1,27 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "consensus_results": [
+                    [
+                        "calls_to_draft.bam:md5,9b5b2746c68dae5d46e233c3ea6cb3e3",
+                        "calls_to_draft.bam.bai:md5,69bfcca73f977a066db9619752f4ad8c",
+                        "consensus.fasta.gaps_in_draft_coords.bed:md5,c29c247205e97841145a3f3389305dd7",
+                        "consensus_probs.hdf:md5,8383dfa8491f2570d4fc3e8b1f53daba",
+                        "sub_test.fasta:md5,3e41de5bfbb284bb20eb52618270b9f2"
+                    ]
+                ],
+                "medaka_out": [
+                    [
+                        {
+                            "ID": "sub_test",
+                            "genome_size": "2.8M"
+                        },
+                        "sub_test.fasta:md5,3e41de5bfbb284bb20eb52618270b9f2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2023-04-25T14:26:56+0000"
+    }
+}

@@ -1,7 +1,9 @@
 process MEDAKA_CPU {
 	label 'process_high'
     container  "/software/pathogen/images/medaka-1.7.2--py38h6239ad4_1.simg"
-	publishDir "${params.results_dir}/${workflow.runName}/${meta.ID}/",  mode: 'copy', pattern: "${output}", saveAs: { filename -> "final_assembly" }
+	publishDir mode: 'copy', pattern: "${output}", saveAs: { filename -> "final_assembly" }, path: { 
+		if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/${meta.ID}/"
+		else "${params.results_dir}/test/${meta.ID}/"}
 
     input:
 	tuple val(meta), path(trimmed_fastq), path(draft)

@@ -26,8 +26,20 @@ def printHelp() {
     nextflow run . --manifest <path to manifest> --reference <path to reference>
 
     Options:
-      --manifest                   Manifest containing paths to fastq files (mandatory)
-      --help                       print this help message (optional)
+        --manifest                   Manifest containing paths to fastq files (mandatory)
+        --help                       print this help message (optional)
+        --trimmer                    What program to use to subsample reads based on length or quality default = nanoq (optional) alternative option is chopper 
+        --min_length                 minimum read length to accept and keep after trimming default = 1000 (optional)
+        --read_quality               quality of read input for flye only changed if very high quality reads used default = nano-raw alternative option is nano-hq
+        --flye_threads               threads to use for flye default = 10 (optional)
+        --flye_args                  testing option to add additonal parameters to flye (optional)
+        --medaka_threads             threads to use for medaka default = 10 (optional)
+        --pore                       flow cell pore style used for sequencing default = r941 (optional)
+        --device                     sequencing device used to generate reads default = min (optional)
+        --caller_variant             caller variant for basecalling examples being fast or high accuracy default = hac (optional)
+        --caller_version             version of guppy used to basecall reads default = g507 (optional)
+        --polishing_threads          threads to use for racon and minimap2 steps default = 4 (optional)
+        --racon_args                 testing option to add additonal parameters for racon (optional)
     """.stripIndent()
 }
 
@@ -87,7 +99,8 @@ workflow {
 
   manifest = file(params.manifest)
 
-  Channel.fromPath( manifest ).first().copyTo("${params.results_dir}/${workflow.runName}/submitted_manifest.csv")
+  if (params.test == false) {Channel.fromPath( manifest ).first().copyTo("${params.results_dir}/${workflow.runName}/submitted_manifest.csv")}
+  if (params.test == true) {Channel.fromPath( manifest ).first().copyTo("${params.results_dir}/test/submitted_manifest.csv")}
 
   INPUT_CHECK(manifest)
   
