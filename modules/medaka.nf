@@ -7,15 +7,14 @@ process MEDAKA_CPU {
 
     input:
 	tuple val(meta), path(trimmed_fastq), path(draft)
+	val(model)
 
 	output:
 	tuple val(meta), path(final_file_name), emit: medaka_out
 	path(output), emit: consensus_results
 
 	script:
-
-    output = "${meta.ID}.consensus.fasta"
-    model = "${params.pore}_${params.device}_${params.caller_variant}_${params.caller_version}"
+	output = "${meta.ID}.consensus.fasta"
 	final_file_name = "${output}/${meta.ID}.fasta"
 
 	"""

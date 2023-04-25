@@ -4,8 +4,7 @@ import java.nio.file.Paths
 
 class LongFlyeCompare {
     /**
-     * A function using samtools to uncompress expected and created bam files into human readable sam files while removing the header
-     * these are then compared using a md5 check on the newly created sam file.
+     * Basic parsing of the summary TSV file to ensure assembly falls within acceptable margins
      */
     public static def gccompare(File actual, File expected) {
         String[] fileLines = actual.readLines().get(1).split("\t", -1);
@@ -30,7 +29,9 @@ class LongFlyeCompare {
         //if it makes it through all those accept the file
         return true
     }
-
+    /**
+     * Basic parsing of fasta assembly files to ensure only allowed characters are present while skipping the header
+     */
     public static def fastacompare(File actual, File expected) {
         String[] fileLines = actual.readLines()
         for(line in fileLines){
