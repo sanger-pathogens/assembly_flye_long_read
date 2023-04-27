@@ -3,13 +3,17 @@
 //
 // MODULES
 //
-include { NANOQ          } from './modules/nanoq.nf'
-include { CHOPPER        } from './modules/chopper.nf'
-include { FLYE           } from './modules/flye.nf'
-include { MINIMAP2       } from './modules/minimap2.nf'
-include { RACON_CPU      } from './modules/racon.nf'
-include { MEDAKA_CPU     } from './modules/medaka.nf'
-include { QUAST; SUMMARY } from './modules/quast.nf'
+include { NANOQ                                } from './modules/nanoq.nf'
+include { CHOPPER                              } from './modules/chopper.nf'
+include { FLYE                                 } from './modules/flye.nf'
+include { MINIMAP2                             } from './modules/minimap2.nf'
+include { RACON_CPU                            } from './modules/racon.nf'
+include { MEDAKA_CPU                           } from './modules/medaka.nf'
+include { PROCESS_READ_MAPPING; INDEX_ASSEMBLY } from './modules/samtools.nf' 
+include { CLAIR3                               } from './modules/clair3.nf'
+include { CREATE_CONSENSUS                     } from './modules/bcftools.nf'
+include { SEQTK_OUT                            } from './modules/seqtk.nf'
+include { QUAST; SUMMARY                       } from './modules/quast.nf'
 
 //
 // SUBWORKFLOWS
@@ -100,11 +104,13 @@ workflow {
 
   manifest = file(params.manifest)
 
+  //print submitted manifest to output directory or test directory if nf-test is run
   if (params.test == false) {Channel.fromPath( manifest ).first().copyTo("${params.results_dir}/${workflow.runName}/submitted_manifest.csv")}
   if (params.test == true) {Channel.fromPath( manifest ).first().copyTo("${params.results_dir}/test/submitted_manifest.csv")}
 
   INPUT_CHECK(manifest)
 
+  //to be updated for manifest input however take flowcell type and select appropiate medaka model for use
   if (params.model == "R9") {
     model_ch = Channel.of("r941_min_hac_g507")
   } else if (params.model == "R10") {
@@ -113,6 +119,7 @@ workflow {
     model_ch = Channel.of({params.model})
   }
   
+  //trimmer process selection nanoq or chopper can return to main workflow after flye
   if (params.trimmer == "nanoq") {
     NANOQ(INPUT_CHECK.out.long_fastq)
     
@@ -124,13 +131,35 @@ workflow {
     FLYE(CHOPPER.out.filtered_fastq)
   }
 
+  //mapping is used for both polishers so single call needed
   MINIMAP2(FLYE.out.assembly_out)
 
-  RACON_CPU(MINIMAP2.out.minimap2_sam)
+  //if medaka is chosen racon and medaka are used which contain most of the reference indexing and shorter list of processes
+  if (params.long_polisher == "medaka") {
+    RACON_CPU(MINIMAP2.out.minimap2_sam)
 
-  MEDAKA_CPU(RACON_CPU.out.polished_racon, model_ch)
+    //.first() used here to return the model for each output of racon_cpu. When manifest input is used a metadata tuple approach will be used instead
+    MEDAKA_CPU(RACON_CPU.out.polished_racon, model_ch.first())
 
-  QUAST(MEDAKA_CPU.out.medaka_out)
+    QUAST(MEDAKA_CPU.out.medaka_out)
+  }
 
+  //clair3 requires indexes to be generated for draft assembly as well as mapping output so requires more processing
+  if (params.long_polisher == "clair3") {
+
+    PROCESS_READ_MAPPING(MINIMAP2.out.minimap2_sam)
+
+    INDEX_ASSEMBLY(MINIMAP2.out.minimap2_sam)
+
+    CLAIR3(PROCESS_READ_MAPPING.out.processed_mapping ,INDEX_ASSEMBLY.out.referenced_assembly)
+
+    CREATE_CONSENSUS(CLAIR3.out.clair3_out)
+
+    SEQTK_OUT(CREATE_CONSENSUS.out.bcf_out)
+
+    QUAST(SEQTK_OUT.out.consensus_results)
+  }
+
+  //collection of quast output TSV's to create a summary table
   SUMMARY(QUAST.out.quast_out.collect())
 }
