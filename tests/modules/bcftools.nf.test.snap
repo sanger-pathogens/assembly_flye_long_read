@@ -1,0 +1,21 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "bcf_out": [
+                    [
+                        {
+                            "ID": "sub_test",
+                            "genome_size": "2.8M"
+                        },
+                        "filtered.vcf.gz:md5,dab6741bf964f9c639b46acd62d40d2b",
+                        "filtered.vcf.gz.csi:md5,95440fcf76fefddf873428b8db8a715f",
+                        "assembly.fasta:md5,5d39fa13b0ca81504a8d7ef233c34c58",
+                        "sub_test_bcf_out:md5,9bdd66d2e8a4729ccd92853e9f99a780"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2023-04-27T16:47:57+0000"
+    }
+}

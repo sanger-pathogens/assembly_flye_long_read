@@ -1,0 +1,30 @@
+nextflow_process {
+
+    name "Test Process SEQTK_OUT"
+    script "modules/seqtk.nf"
+    process "SEQTK_OUT"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                clair3_filtered_vcf = "./tests/test_data/filtered.vcf.gz"
+                clair_csi = "./tests/test_data/filtered.vcf.gz.csi"
+                assembly = "./tests/test_data/assembly.fasta"
+                consensus_out = "./tests/test_data/sub_test_bcf_out"
+            }
+            process {
+                """
+                input[0] = [['ID':'sub_test', 'genome_size':'2.8M'], file(params.clair3_filtered_vcf), file(params.clair_csi), file(params.assembly), file(params.consensus_out)]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out).match()
+        }
+
+    }
+
+}

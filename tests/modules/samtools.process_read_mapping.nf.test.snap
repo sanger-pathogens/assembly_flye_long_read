@@ -1,0 +1,21 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "processed_mapping": [
+                    [
+                        {
+                            "ID": "sub_test",
+                            "genome_size": "2.8M"
+                        },
+                        "trimmed.fastq.gz:md5,ec19b33f7b01702b387f589cbdc73e0a",
+                        "assembly.fasta:md5,5d39fa13b0ca81504a8d7ef233c34c58",
+                        "sub_test_clair3.bam.bai:md5,efb7230ef0164bb7bb840cfb163f06b2",
+                        "sub_test_clair3.bam:md5,37fd3cd36104dd0d21b8a3f8ce43829d"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2023-04-27T16:03:27+0000"
+    }
+}
