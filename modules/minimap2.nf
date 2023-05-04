@@ -2,10 +2,10 @@ process MINIMAP2 {
 	label 'process_high'
     container  "/software/pathogen/images/minimap2-2.17--hed695b0_2.simg"
     input:
-		tuple val(meta), path(trimmed_fastq), path(assembly), path(info), path(gfa), path(gv)
+		tuple val(meta), path(trimmed_fastq), path(assembly)
 
 	output:
-		tuple val(meta), path(trimmed_fastq), path(assembly), path(info), path(gfa), path(gv), path(output), emit: minimap2_sam
+		tuple val(meta), path(trimmed_fastq), path(assembly), path(output), emit: minimap2_sam
         
 	script:
 

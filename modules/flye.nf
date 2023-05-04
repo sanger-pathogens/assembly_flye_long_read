@@ -21,9 +21,12 @@ process FLYE {
 	tuple val(meta), path(trimmed_fastq)
 
 	output:
-	tuple val(meta), path(trimmed_fastq), path("${outdir}/assembly.fasta"), path("${outdir}/assembly_info.txt"), path("${outdir}/assembly_graph.gfa"), path("${outdir}/assembly_graph.gv"), emit: assembly_out
+	tuple val(meta), path(trimmed_fastq), path("${outdir}/assembly.fasta"), emit: assembly_out
 	path("${outdir}/flye.log")
-	
+	path("${outdir}/assembly_info.txt")
+	path("${outdir}/assembly_graph.gfa")
+	path("${outdir}/assembly_graph.gv")
+
 	script:
 	outdir = "${meta.ID}_flye"
 	"""
