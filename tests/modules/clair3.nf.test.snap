@@ -1,0 +1,20 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "clair3_out": [
+                    [
+                        {
+                            "ID": "sub_test",
+                            "genome_size": "2.8M"
+                        },
+                        "assembly.fasta:md5,5d39fa13b0ca81504a8d7ef233c34c58",
+                        "trimmed.fastq.gz:md5,ec19b33f7b01702b387f589cbdc73e0a",
+                        "merge_output.vcf.gz:md5,1d9a7204fae8cc91e38ee25c9302e6a9"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2023-04-27T16:16:04+0000"
+    }
+}

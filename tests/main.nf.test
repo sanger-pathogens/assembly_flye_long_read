@@ -17,7 +17,7 @@ nextflow_pipeline {
     name "Test Workflow main.nf"
     script "main.nf"
 
-    test("test_workflow") {
+    test("test_workflow_chopper_medaka") {
 
         when {
             params {
@@ -30,7 +30,25 @@ nextflow_pipeline {
 
         then {
             assert workflow.success
-            verifyOutputs("${outputDir}", "output")
+            verifyOutputs("${outputDir}", "medaka")
+        }
+
+    }
+
+    test("test_workflow_nanoq_and_clair3") {
+
+        when {
+            params {
+                manifest = "./tests/test_data/test_manifest.csv"
+                results_dir = "${outputDir}"
+                long_polisher = "clair3"
+                test = true
+            }
+        }
+
+        then {
+            assert workflow.success
+            verifyOutputs("${outputDir}", "clair3")
         }
 
     }

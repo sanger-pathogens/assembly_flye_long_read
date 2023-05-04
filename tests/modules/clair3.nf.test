@@ -1,0 +1,32 @@
+nextflow_process {
+
+    name "Test Process CLAIR3"
+    script "modules/clair3.nf"
+    process "CLAIR3"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                trimmed_fastq = "./tests/test_data/trimmed.fastq.gz"
+                assembly = "./tests/test_data/assembly.fasta"
+                bam_index = "./tests/test_data/sub_test_clair3.bam.bai"
+                clair3_bam = "./tests/test_data/sub_test_clair3.bam"
+                assembly_fai = "./tests/test_data/assembly.fasta.fai"
+            }
+            process {
+                """
+                input[0] = [['ID':'sub_test', 'genome_size':'2.8M'], file(params.trimmed_fastq),  file(params.assembly), file(params.bam_index), file(params.clair3_bam)]
+                input[1] = file(params.assembly_fai)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out).match()
+        }
+
+    }
+
+}
