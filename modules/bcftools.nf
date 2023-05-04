@@ -1,10 +1,10 @@
 process CREATE_CONSENSUS {
     container "/software/pathogen/images/bcftools-1.14--h88f3f91_0.simg"
     input:
-    tuple val(meta), path(assembly), path(trimmed_fastq),  path(clair3_vcf)
+    tuple val(meta), path(assembly), path(clair3_vcf)
 
     output:
-    tuple val(meta), path(clair3_filtered_vcf), path("${clair3_filtered_vcf}.csi"), path(assembly), path(output), emit: bcf_out
+    tuple val(meta), path(output), emit: bcf_out
 
     script:
     clair3_filtered_vcf = "filtered.vcf.gz"

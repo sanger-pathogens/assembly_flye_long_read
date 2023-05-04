@@ -4,7 +4,7 @@ process PROCESS_READ_MAPPING {
     tuple val(meta), path(trimmed_fastq), path(assembly), path(info), path(gfa), path(gv), path(mapped_sam)
 
     output:
-    tuple val(meta), path(trimmed_fastq),  path(assembly), path("${clair3_bam}.bai"), path(clair3_bam), emit: processed_mapping
+    tuple val(meta), path(assembly), path("${clair3_bam}.bai"), path(clair3_bam), emit: processed_mapping
 
     script:
     clair3_bam = "${meta.ID}_clair3.bam"

@@ -4,13 +4,13 @@ process SEQTK_OUT {
 		if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/${meta.ID}/final_assembly/"
 		else "${params.results_dir}/test/${meta.ID}/final_assembly/"}
     input:
-    tuple val(meta), path(clair3_filtered_vcf), path(clair_csi), path(assembly), path(consensus_out)
+    tuple val(meta), path(consensus_out)
 
     output:
     tuple val(meta), path(output), emit: consensus_results
 
     script:
-    output = "${meta.ID}.consensus.fasta"
+    output = "${meta.ID}.fasta"
     """
     seqtk seq ${consensus_out} > ${output}
 
