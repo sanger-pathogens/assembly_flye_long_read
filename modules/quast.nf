@@ -1,8 +1,9 @@
 process QUAST {
 	label 'process_low'
     container  "/software/pathogen/images/quast-5.0.2.simg"
-
-	publishDir "${params.results_dir}/${workflow.runName}/${sample_id}",  mode: 'copy', pattern: "${report_txt}", saveAs: { filename -> "quast_report" }
+	publishDir mode: 'copy', pattern: "${report_txt}", saveAs: { filename -> "quast_report" }, path: { 
+		if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/${meta.ID}/"
+		else "${params.results_dir}/test/${meta.ID}/"}
 
     input:
 	tuple val(meta), path(consensus)
@@ -26,7 +27,9 @@ process QUAST {
 process SUMMARY {
 	label 'process_low'
 	container  "/software/pathogen/images/quast-5.0.2.simg"
-	publishDir "${params.results_dir}/${workflow.runName}",  mode: 'copy', pattern: "${summary}", saveAs: { filename -> "summary_quast_report.tsv" }
+	publishDir mode: 'copy', pattern: "${summary}", saveAs: { filename -> "summary_quast_report.tsv" }, path: { 
+		if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/"
+		else "${params.results_dir}/test/"}
 
     input:
 	path 'transposed_report???.tsv'

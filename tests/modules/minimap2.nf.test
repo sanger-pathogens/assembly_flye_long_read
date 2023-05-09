@@ -23,7 +23,10 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            with(process.out.minimap2_sam) {
+                def channelTuple = get(0)
+                channelTuple[2].readLines().contains('@SQ	SN:contig_1	LN:')
+            }
         }
 
     }

@@ -1,7 +1,9 @@
 process CHOPPER {
-	label 'process_medium'
+	label 'process_low'
 	container  "/software/pathogen/images/chopper-0.5.0--hd03093a_0.simg"
-    publishDir "${params.results_dir}/${workflow.runName}/${meta.ID}/",  mode: 'copy', pattern: "${trim_count}"
+	publishDir mode: 'copy', pattern: "${trim_count}", path: { 
+		if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/${meta.ID}/"
+		else "${params.results_dir}/test/${meta.ID}/"}
 
 	input:
 		tuple val(meta), path(long_fastq)

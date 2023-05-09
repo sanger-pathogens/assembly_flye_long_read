@@ -2,7 +2,7 @@
     "Should run without failures": {
         "content": [
             {
-                "minimap2_sam": [
+                "processed_mapping": [
                     [
                         {
                             "ID": "sub_test",
@@ -10,14 +10,12 @@
                         },
                         "trimmed.fastq.gz:md5,ec19b33f7b01702b387f589cbdc73e0a",
                         "assembly.fasta:md5,5d39fa13b0ca81504a8d7ef233c34c58",
-                        "assembly_info.txt:md5,a8a812db521ebc9d4361ec73de3b6e84",
-                        "assembly_graph.gfa:md5,16041b5bae48dfd43fa8eee3ab6032f9",
-                        "assembly_graph.gv:md5,68970479328ab9ceeb0b3784ba61b6ea",
-                        "flye_sub_test.gfa.sam:md5,75ccd7ea5cb26827d4c85c0ccbf15eda"
+                        "sub_test_clair3.bam.bai:md5,efb7230ef0164bb7bb840cfb163f06b2",
+                        "sub_test_clair3.bam:md5,37fd3cd36104dd0d21b8a3f8ce43829d"
                     ]
                 ]
             }
         ],
-        "timestamp": "2023-04-13T16:17:10+0000"
+        "timestamp": "2023-04-27T16:03:27+0000"
     }
 }

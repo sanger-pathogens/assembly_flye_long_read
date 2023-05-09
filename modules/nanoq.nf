@@ -1,5 +1,5 @@
 process NANOQ {
-	label 'process_medium'
+	label 'process_low'
 	container  "/software/pathogen/images/nanoq-0.10.0--hec16e2b_0.simg"
 	input:
 		tuple val(meta), path(long_fastq)

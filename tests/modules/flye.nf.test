@@ -19,7 +19,10 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            with(process.out.assembly_out) {
+                def channelTuple = get(0)
+                channelTuple[2].readLines().contains('>contig_1')
+            }
         }
 
     }

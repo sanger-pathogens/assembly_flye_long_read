@@ -1,0 +1,12 @@
+{
+    "Should run without failures": {
+        "content": [
+            {
+                "referenced_assembly": [
+                    "assembly.fasta.fai:md5,1c5de779286c282d30688b339d06a511"
+                ]
+            }
+        ],
+        "timestamp": "2023-04-27T16:02:32+0000"
+    }
+}

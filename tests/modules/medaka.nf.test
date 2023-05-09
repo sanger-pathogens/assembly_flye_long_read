@@ -11,10 +11,12 @@ nextflow_process {
                 meta = "[ID:sub_test, genome_size:2.8M]"
                 reads = "./tests/test_data/trimmed.fastq.gz"
                 racon_draft = "./tests/test_data/flye_racon_sub_test.fasta"
+                model = "r941_min_hac_g507"
             }
             process {
                 """
                 input[0] = [['ID':'sub_test', 'genome_size':'2.8M'], file(params.reads),  file(params.racon_draft)]
+                input[1] = val(params.model)
                 """
             }
         }
