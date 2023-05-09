@@ -14,6 +14,7 @@ include { CLAIR3                               } from './modules/clair3.nf'
 include { CREATE_CONSENSUS                     } from './modules/bcftools.nf'
 include { SEQTK_OUT                            } from './modules/seqtk.nf'
 include { QUAST; SUMMARY                       } from './modules/quast.nf'
+include { ABRICATE_ECOH; ABRICATE_VFDB; ABRICATE_ECOLI_VF; ABRICATE_SUMMARY } from './modules/abricate.nf'
 
 //
 // SUBWORKFLOWS
@@ -142,6 +143,12 @@ workflow {
     //.first() used here to return the model for each output of racon_cpu. When manifest input is used a metadata tuple approach will be used instead
     MEDAKA_CPU(RACON_CPU.out.polished_racon, model_ch.first())
 
+    ABRICATE_ECOH(MEDAKA_CPU.out.medaka_out)
+
+    ABRICATE_VFDB(MEDAKA_CPU.out.medaka_out)
+
+    ABRICATE_ECOLI_VF(MEDAKA_CPU.out.medaka_out)
+
     QUAST(MEDAKA_CPU.out.medaka_out)
   }
 
@@ -159,6 +166,14 @@ workflow {
     SEQTK_OUT(CREATE_CONSENSUS.out.bcf_out)
 
     QUAST(SEQTK_OUT.out.consensus_results)
+
+    ABRICATE_ECOH(SEQTK_OUT.out.consensus_results)
+
+    ABRICATE_VFDB(SEQTK_OUT.out.consensus_results)
+
+    ABRICATE_ECOLI_VF(SEQTK_OUT.out.consensus_results)
+
+    ABRICATE_SUMMARY(ABRICATE_ECOH.out.ecoh_out.collect(), ABRICATE_VFDB.out.vfdb_out.collect(), ABRICATE_ECOLI_VF.out.ecoli_vf_out.collect())
   }
 
   //collection of quast output TSV's to create a summary table
