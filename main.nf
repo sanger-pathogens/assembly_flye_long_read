@@ -37,7 +37,7 @@ def printHelp() {
         --read_quality               quality of read input for flye only changed if very high quality reads used default = nano-raw alternative option is nano-hq
         --flye_threads               threads to use for flye default = 10 (optional)
         --flye_args                  testing option to add additonal parameters to flye (optional)
-        --model                      model to use for medaka by specifing flow cell you can allow the pipeline to select a appropiate model R9 = r941_min_hac_g507 R10 = r103_hac_g507 default = R9
+        --model                      model to use for medaka by specifing flow cell you can allow the pipeline to select a appropiate model depending on flow cell (R9, R10 or known model) R9 = r941_min_hac_g507 R10 = r103_hac_g507 default = R9
         --long_polisher              tool to use for long read polishing default = Racon/medaka alternative option is clair3 (optional)
         --medaka_threads             threads to use for medaka default = 10 (optional)
         --clair3_threads             threads to use for clair3 default = 32 (optional)
