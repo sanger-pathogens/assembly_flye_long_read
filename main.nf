@@ -32,7 +32,7 @@ def printHelp() {
     Options:
         --manifest                   Manifest containing paths to fastq files (mandatory)
         --help                       print this help message (optional)
-        --trimmer                    What program to use to subsample reads based on length or quality default = nanoq (optional) alternative option is chopper 
+        --trimmer                    What program to use to subsample reads based on length or quality default = nanoq (optional) alternative option is chopper or skip (if no trimming wanted)
         --min_length                 minimum read length to accept and keep after trimming default = 1000 (optional)
         --read_quality               quality of read input for flye only changed if very high quality reads used default = nano-raw alternative option is nano-hq
         --flye_threads               threads to use for flye default = 10 (optional)
@@ -95,13 +95,17 @@ def validate_parameters() {
     }
 }
 
-validate_parameters()
-
 //
 // MAIN WORKFLOW
 //
 
 workflow {
+  if (params.help) {
+        printHelp()
+        exit 0
+  }
+
+  validate_parameters()
 
   manifest = file(params.manifest)
 
@@ -130,6 +134,9 @@ workflow {
     CHOPPER(INPUT_CHECK.out.long_fastq)
 
     FLYE(CHOPPER.out.filtered_fastq)
+  }
+  if (params.trimmer == "skip") {
+    FLYE(INPUT_CHECK.out.long_fastq)
   }
 
   //mapping is used for both polishers so single call needed
