@@ -96,13 +96,19 @@ def validate_parameters() {
     }
 }
 
-validate_parameters()
+
 
 //
 // MAIN WORKFLOW
 //
 
 workflow {
+  if (params.help) {
+        printHelp()
+        exit 0
+  }
+
+  validate_parameters()
 
   manifest = file(params.manifest)
 
@@ -148,6 +154,8 @@ workflow {
     ABRICATE_VFDB(MEDAKA_CPU.out.medaka_out)
 
     ABRICATE_ECOLI_VF(MEDAKA_CPU.out.medaka_out)
+
+    ABRICATE_SUMMARY(ABRICATE_ECOH.out.ecoh_out.collect(), ABRICATE_VFDB.out.vfdb_out.collect(), ABRICATE_ECOLI_VF.out.ecoli_vf_out.collect())
 
     QUAST(MEDAKA_CPU.out.medaka_out)
   }
