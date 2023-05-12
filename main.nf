@@ -27,7 +27,7 @@ include { INPUT_CHECK    } from './subworkflows/input_check'
 def printHelp() {
     log.info """
     Usage:
-    nextflow run . --manifest <path to manifest> --reference <path to reference>
+    assembly-flye-long-read --manifest <path to manifest>
 
     Options:
         --manifest                   Manifest containing paths to fastq files (mandatory)
