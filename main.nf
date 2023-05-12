@@ -27,7 +27,7 @@ include { INPUT_CHECK    } from './subworkflows/input_check'
 def printHelp() {
     log.info """
     Usage:
-    long-assembly --manifest <path to manifest>
+    assembly-flye-long-read --manifest <path to manifest>
 
     Options:
         --manifest                   Manifest containing paths to fastq files (mandatory)
