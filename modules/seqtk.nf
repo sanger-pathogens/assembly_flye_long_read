@@ -1,8 +1,5 @@
 process SEQTK_OUT {
     container "/software/pathogen/images/seqtk-1.3--ha92aebf_0.simg"
-    publishDir mode: 'copy', pattern: "${output}", path: { 
-		if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/${meta.ID}/final_assembly/"
-		else "${params.results_dir}/test/${meta.ID}/final_assembly/"}
     input:
     tuple val(meta), path(consensus_out)
 

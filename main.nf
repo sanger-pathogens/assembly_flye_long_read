@@ -159,7 +159,9 @@ workflow {
 
     INDEX_ASSEMBLY(MINIMAP2.out.minimap2_sam)
 
-    CLAIR3(PROCESS_READ_MAPPING.out.processed_mapping ,INDEX_ASSEMBLY.out.referenced_assembly)
+    grouped_assembly= PROCESS_READ_MAPPING.out.processed_mapping.join(INDEX_ASSEMBLY.out.referenced_assembly)
+
+    CLAIR3(grouped_assembly)
 
     CREATE_CONSENSUS(CLAIR3.out.clair3_out)
 

@@ -21,7 +21,7 @@ process INDEX_ASSEMBLY {
     tuple val(meta), path(trimmed_fastq), path(assembly), path(mapped_sam)
 
     output:
-    path("*.fai"), emit: referenced_assembly
+    tuple val(meta), path("*.fai"), emit: referenced_assembly
 
     script:
     """

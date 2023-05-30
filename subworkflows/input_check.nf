@@ -23,7 +23,9 @@ workflow INPUT_CHECK {
 def create_fastq_channels(LinkedHashMap row) {
     def meta = [:]
     meta.ID = row.ID
-    meta.genome_size = row.genome_size
+    if (row.genome_size) {
+        meta.genome_size = "${row.genome_size}"
+    }
 
     def array = []
     // check long_fastq
