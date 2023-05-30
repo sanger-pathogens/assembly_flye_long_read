@@ -2,8 +2,11 @@ process QUAST {
 	label 'process_low'
     container  "/software/pathogen/images/quast-5.0.2.simg"
 	publishDir mode: 'copy', pattern: "${report_txt}", saveAs: { filename -> "quast_report" }, path: { 
-		if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/${meta.ID}/"
-		else "${params.results_dir}/test/${meta.ID}/"}
+		if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/${meta.ID}/lr_polished_assembly/"
+		else "${params.results_dir}/test/${meta.ID}/lr_polished_assembly/"}
+	publishDir mode: 'copy', pattern: "${consensus}", path: { 
+		if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/${meta.ID}/lr_polished_assembly/"
+		else "${params.results_dir}/test/${meta.ID}/lr_polished_assembly/"}
 
     input:
 	tuple val(meta), path(consensus)
@@ -12,6 +15,7 @@ process QUAST {
 	output:
 	path(report_path), emit: quast_out
 	path(report_txt), emit: text_report
+	path(consensus)
 
 	script:
 

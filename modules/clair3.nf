@@ -2,8 +2,7 @@ process CLAIR3 {
 	label 'process_high'
     container  "/software/pathogen/images/clair3-1.0.1--py39hb9dc472_0.simg"	
     input:
-		tuple val(meta),  path(assembly), path(bam_index), path(clair3_bam)
-        path(assembly_fai)
+		tuple val(meta),  path(assembly), path(bam_index), path(clair3_bam), path(assembly_fai)
 	output:
 		tuple val(meta), path(assembly),  path(output), emit: clair3_out
         
