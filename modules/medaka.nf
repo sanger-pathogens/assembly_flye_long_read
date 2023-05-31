@@ -1,6 +1,6 @@
 process MEDAKA_CPU {
 	label 'process_high'
-    container  "/software/pathogen/images/medaka-1.7.2--py38h6239ad4_1.simg"
+    container  "/software/pathogen/images/medaka-1.8.0--py38hdaa7744_0.simg"
 	if (params.keep_intermediate_files) publishDir mode: 'copy', pattern: "medaka_consensus", saveAs: { filename -> "lr_polished_assembly_mapping" }, path: { if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/${meta.ID}/" else "${params.results_dir}/test/${meta.ID}/"}
 
     input:
