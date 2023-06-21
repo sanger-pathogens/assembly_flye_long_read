@@ -9,6 +9,6 @@ process NANOQ {
 	script:
 	output = "${meta.ID}_filtered.fastq"
 	"""
-	nanoq -i ${long_fastq} -l ${params.min_length} -q 8 > ${output}
+	nanoq -i ${long_fastq} -l ${params.min_length} ${params.nanoq_args} > ${output}
 	"""
 }
