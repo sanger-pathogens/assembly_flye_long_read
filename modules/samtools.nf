@@ -1,5 +1,11 @@
 process PROCESS_READ_MAPPING {
+    tag "${meta.ID}"
+    label "cpu_1"
+    label "mem_1"
+    label "time_1"
+
     container "/software/pathogen/images/samtools-1.14--hb421002_0.simg"
+
     input:
     tuple val(meta), path(trimmed_fastq), path(assembly), path(mapped_sam)
 
@@ -11,12 +17,17 @@ process PROCESS_READ_MAPPING {
     """
     samtools sort ${mapped_sam} > ${clair3_bam}
     samtools index ${clair3_bam}
-
     """
 }
 
 process INDEX_ASSEMBLY {
+    tag "${meta.ID}"
+    label "cpu_1"
+    label "mem_1"
+    label "time_1"
+
     container "/software/pathogen/images/samtools-1.14--hb421002_0.simg"
+
     input:
     tuple val(meta), path(trimmed_fastq), path(assembly), path(mapped_sam)
 
