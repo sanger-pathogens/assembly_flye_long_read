@@ -12,22 +12,20 @@ def printHelp() {
     nextflow run main.nf --manifest <path to manifest>
 
     Options:
-        --manifest                   Manifest containing paths to fastq files (mandatory)
-        --help                       print this help message (optional)
-        --trimmer                    What program to use to subsample reads based on length or quality default = nanoq (optional) alternative option is chopper or skip (if no trimming wanted)
-        --min_length                 minimum read length to accept and keep after trimming default = 1000 (optional)
-        --read_quality               quality of read input for flye only changed if very high quality reads used default = nano-raw alternative option is nano-hq
-        --flye_threads               threads to use for flye default = 10 (optional)
-        --flye_args                  testing option to add additonal parameters to flye (optional)
-        --model                      model to use for medaka by specifing flow cell you can allow the pipeline to select a appropiate model depending on flow cell (R9, R10 or known model) R9 = r941_min_hac_g507 R10 = r103_hac_g507 default = R9
-        --long_polisher              tool to use for long read polishing default = Racon/medaka alternative option is clair3 (optional)
-        --medaka_threads             threads to use for medaka default = 10 (optional)
-        --clair3_threads             threads to use for clair3 default = 32 (optional)
-        --device                     sequencing device used to generate reads default = min (optional)
-        --caller_variant             caller variant for basecalling examples being fast or high accuracy default = hac (optional)
-        --caller_version             version of guppy used to basecall reads default = g507 (optional)
-        --polishing_threads          threads to use for minimap2 (and racon if used for polishing) steps default = 4 (optional)
-        --racon_args                 testing option to add additonal parameters for racon (optional)
+        --manifest                   Manifest containing paths to fastq files. (mandatory)
+        --help                       Print this help message. (optional)
+        --trimmer                    Program to use to subsample reads based on length or quality. Available options: nanoq, chopper, skip (for no trimming). [default: nanoq] (optional)
+        --min_length                 Minimum read length to accept and keep after trimming. [default: 1000] (optional)
+        --read_quality               Quality of read input for flye. Only change if very high quality reads are used. Available options: nano-hq, nano-raw. [default: nano-raw] 
+        --flye_threads               Threads to use for flye. [default: 10] (optional)
+        --flye_args                  Testing option to add additonal parameters to flye. (optional)
+        --model                      Model to use for medaka. Select an appropiate model depending on flow cell. Available options: R9, R10 or a named medaka model. [default: R9] (optional)
+                                     NOTE: The model used for R9 is r941_min_hac_g507. The model used for R10 is r103_hac_g507.
+        --long_polisher              Tool to use for long read polishing. Available options: medaka, racon, clair3. [default: medaka] (optional)
+        --medaka_threads             Threads to use for medaka. [default: 10] (optional)
+        --clair3_threads             Threads to use for clair3. [default: 32] (optional)
+        --polishing_threads          Threads to use for minimap2 (and racon, if used for polishing). [default: 4] (optional)
+        --racon_args                 Testing option to add additonal parameters for racon. (optional)
     """.stripIndent()
 }
 
