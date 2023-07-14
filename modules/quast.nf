@@ -33,7 +33,6 @@ process QUAST {
 }
 
 process SUMMARY {
-    tag "${meta.ID}"
     label "cpu_1"
     label "mem_1"
     label "time_1"
