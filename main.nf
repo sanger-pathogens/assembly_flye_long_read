@@ -77,14 +77,14 @@ validate_parameters()
 */
 
 workflow {
-    manifest = file(params.manifest)
+    manifest = Channel.fromPath(params.manifest)
 
     //print submitted manifest to output directory or test directory if nf-test is run
     if (params.test == false) {
-        Channel.fromPath(manifest).first().copyTo("${params.results_dir}/${workflow.runName}/submitted_manifest.csv")
+        manifest.first().copyTo("${params.results_dir}/${workflow.runName}/submitted_manifest.csv")
     }
     if (params.test == true) {
-        Channel.fromPath(manifest).first().copyTo("${params.results_dir}/test/submitted_manifest.csv")
+        manifest.first().copyTo("${params.results_dir}/test/submitted_manifest.csv")
     }
 
     INPUT_CHECK(manifest)

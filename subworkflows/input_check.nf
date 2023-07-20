@@ -7,8 +7,7 @@ workflow INPUT_CHECK {
     manifest // file: /path/to/manifest.csv
 
     main:
-    Channel
-        .fromPath( manifest )
+        manifest
         .ifEmpty {exit 1, log.info "Cannot find path file ${manifest}"}
         .splitCsv ( header:true, sep:',' )
         .map { create_fastq_channels(it) }
