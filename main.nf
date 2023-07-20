@@ -13,7 +13,7 @@ def printHelp() {
 
     Options:
         --manifest                   Manifest containing paths to fastq files. (mandatory)
-        --help                       Print this help message. (optional)
+        --results_dir                Name of results folder. [default: nextflow_results] (optional)
         --trimmer                    Program to use to subsample reads based on length or quality. Available options: nanoq, chopper, skip (for no trimming). [default: nanoq] (optional)
         --min_length                 Minimum read length to accept and keep after trimming. [default: 1000] (optional)
         --read_quality               Quality of read input for flye. Only change if very high quality reads are used. Available options: nano-hq, nano-raw. [default: nano-raw] 
@@ -26,6 +26,7 @@ def printHelp() {
         --clair3_threads             Threads to use for clair3. [default: 32] (optional)
         --polishing_threads          Threads to use for minimap2 (and racon, if used for polishing). [default: 4] (optional)
         --racon_args                 Testing option to add additonal parameters for racon. (optional)
+        --help                       Print this help message. (optional)
     """.stripIndent()
 }
 
