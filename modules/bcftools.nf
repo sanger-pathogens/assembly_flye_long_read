@@ -1,5 +1,11 @@
 process CREATE_CONSENSUS {
+    tag "${meta.ID}"
+    label "cpu_1"
+    label "mem_8"
+    label "time_12"
+
     container "/software/pathogen/images/bcftools-1.14--h88f3f91_0.simg"
+
     input:
     tuple val(meta), path(assembly), path(clair3_vcf)
 
