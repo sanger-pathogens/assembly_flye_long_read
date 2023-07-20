@@ -16,7 +16,7 @@ def printHelp() {
         --results_dir                Name of results folder. [default: nextflow_results] (optional)
         --trimmer                    Program to use to subsample reads based on length or quality. Available options: nanoq, chopper, skip (for no trimming). [default: nanoq] (optional)
         --min_length                 Minimum read length to accept and keep after trimming. [default: 1000] (optional)
-        --read_quality               Quality of read input for flye. Only change if very high quality reads are used. Available options: nano-hq, nano-raw. [default: nano-raw] 
+        --read_quality               Quality of read input for flye. Only change if very high quality reads are used. Available options: nano-hq, nano-raw. [default: nano-raw] (optional)
         --flye_threads               Threads to use for flye. [default: 10] (optional)
         --flye_args                  Testing option to add additonal parameters to flye. (optional)
         --model                      Model to use for medaka. Select an appropiate model depending on flow cell. Available options: R9, R10 or a named medaka model. [default: R9] (optional)
