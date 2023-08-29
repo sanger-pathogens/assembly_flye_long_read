@@ -95,7 +95,7 @@ workflow {
     } else if (params.model == "R10") {
         model_ch = Channel.of("r103_hac_g507")
     } else {
-        model_ch = Channel.of({params.model})
+        model_ch = Channel.of("${params.model}")
     }
 
     //trimmer process selection nanoq or chopper can return to main workflow after flye
