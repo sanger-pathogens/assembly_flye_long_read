@@ -3,3 +3,5 @@ SRR*
 work
 .nf-test*
 tests/test_data/
+nextflow_results/
+results/

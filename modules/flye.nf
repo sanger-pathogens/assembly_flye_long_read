@@ -4,7 +4,7 @@ process FLYE {
     label "mem_32"
     label "time_12"
 
-    container  "/software/pathogen/images/flye-2.9.2--py310h590eda1_0.simg"
+    container  'quay.io/biocontainers/flye:2.9.2--py310h2b6aa90_2'
 
     publishDir mode: 'copy', pattern: "${outdir}/assembly.*", saveAs: { filename -> "${meta.ID}_draft.fasta" }, path: {
         if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/${meta.ID}/draft_assembly/"

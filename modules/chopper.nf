@@ -4,7 +4,7 @@ process CHOPPER {
     label "mem_8"
     label "time_1"
 
-    container  "/software/pathogen/images/chopper-0.5.0--hd03093a_0.simg"
+    container  'quay.io/biocontainers/chopper:0.5.0--hd03093a_0'
 
     publishDir mode: 'copy', pattern: "${trim_count}", path: {
         if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/${meta.ID}/"

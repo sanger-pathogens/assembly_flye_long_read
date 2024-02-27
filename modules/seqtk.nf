@@ -4,7 +4,7 @@ process SEQTK_OUT {
     label "mem_1"
     label "time_1"
 
-    container "/software/pathogen/images/seqtk-1.3--ha92aebf_0.simg"
+    container 'quay.io/biocontainers/seqtk:1.3--ha92aebf_0'
 
     input:
     tuple val(meta), path(consensus_out)
