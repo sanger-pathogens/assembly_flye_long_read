@@ -4,7 +4,7 @@ process RACON_CPU {
     label "mem_32"
     label "time_12"
 
-    container  "/software/pathogen/images/racon-1.3.3--he860b03_1.simg"
+    container 'quay.io/biocontainers/racon:1.3.3--he860b03_1'
 
     input:
     tuple val(meta), path(trimmed_fastq), path(assembly), path(mapped_sam)

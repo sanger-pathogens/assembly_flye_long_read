@@ -4,7 +4,7 @@ process CLAIR3 {
     label "mem_32"
     label "time_12"
 
-    container  "/software/pathogen/images/clair3-1.0.1--py39hb9dc472_0.simg"
+    container  'quay.io/biocontainers/clair3:1.0.1--py39hb9dc472_0'
 
     input:
     tuple val(meta),  path(assembly), path(bam_index), path(clair3_bam), path(assembly_fai)

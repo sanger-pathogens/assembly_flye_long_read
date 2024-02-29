@@ -4,7 +4,7 @@ process MEDAKA_CPU {
     label "mem_32"
     label "time_12"
 
-    container  "/software/pathogen/images/medaka-1.8.0--py38hdaa7744_0.simg"
+    container  'quay.io/biocontainers/medaka:1.8.0--py38hdaa7744_0'
 
     if (params.keep_intermediate_files) publishDir mode: 'copy', pattern: "medaka_consensus", saveAs: { filename -> "lr_polished_assembly_mapping" }, path: {
         if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/${meta.ID}/"

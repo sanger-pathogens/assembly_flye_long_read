@@ -4,7 +4,7 @@ process MINIMAP2 {
     label "mem_32"
     label "time_12"
 
-    container  "/software/pathogen/images/minimap2-2.17--hed695b0_2.simg"
+    container  'quay.io/biocontainers/minimap2:2.17--hed695b0_3'
 
     input:
     tuple val(meta), path(trimmed_fastq), path(assembly)

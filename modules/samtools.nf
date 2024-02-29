@@ -4,7 +4,7 @@ process PROCESS_READ_MAPPING {
     label "mem_1"
     label "time_1"
 
-    container "/software/pathogen/images/samtools-1.14--hb421002_0.simg"
+    container 'quay.io/biocontainers/samtools:1.17--hd87286a_1'
 
     input:
     tuple val(meta), path(trimmed_fastq), path(assembly), path(mapped_sam)
@@ -26,7 +26,7 @@ process INDEX_ASSEMBLY {
     label "mem_1"
     label "time_1"
 
-    container "/software/pathogen/images/samtools-1.14--hb421002_0.simg"
+    container 'quay.io/biocontainers/samtools:1.17--hd87286a_1'
 
     input:
     tuple val(meta), path(trimmed_fastq), path(assembly), path(mapped_sam)

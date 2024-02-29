@@ -4,7 +4,7 @@ process CREATE_CONSENSUS {
     label "mem_8"
     label "time_12"
 
-    container "/software/pathogen/images/bcftools-1.14--h88f3f91_0.simg"
+    container 'quay.io/biocontainers/bcftools:1.14--h88f3f91_0'
 
     input:
     tuple val(meta), path(assembly), path(clair3_vcf)

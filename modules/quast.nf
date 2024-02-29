@@ -4,7 +4,7 @@ process QUAST {
     label "mem_1"
     label "time_1"
 
-    container  "/software/pathogen/images/quast-5.0.2.simg"
+    container  'quay.io/biocontainers/quast:5.0.2--py36pl5321hcac48a8_7'
 
     publishDir mode: 'copy', pattern: "${report_txt}", saveAs: { filename -> "quast_report" }, path: {
         if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/${meta.ID}/lr_polished_assembly/"
@@ -37,7 +37,7 @@ process SUMMARY {
     label "mem_1"
     label "time_1"
 
-    container  "/software/pathogen/images/quast-5.0.2.simg"
+    container  'quay.io/biocontainers/quast:5.0.2--py36pl5321hcac48a8_7'
 
     publishDir mode: 'copy', pattern: "${summary}", saveAs: { filename -> "summary_quast_report.tsv" }, path: {
         if ("${params.test}" == false ) "${params.results_dir}/${workflow.runName}/"

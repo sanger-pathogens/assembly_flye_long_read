@@ -4,7 +4,7 @@ process NANOQ {
     label "mem_1"
     label "time_1"
 
-    container  "/software/pathogen/images/nanoq-0.10.0--hec16e2b_0.simg"
+    container  'quay.io/biocontainers/nanoq:0.10.0--hec16e2b_1'
 
     input:
     tuple val(meta), path(long_fastq)
