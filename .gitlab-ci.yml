@@ -41,7 +41,7 @@ pipeline_deploy_to_farm_prod:
   variables:
     FARM_NAME: "assembly-flye-long-read"
     FARM_FILE_CHMOD: "[assembly_flye_long_read.sh]='+x' [main.nf]='+x'"
-    FARM_FILE_SED: "[main.nf]='s/nextflow +run +(.|main.nf)/${FARM_NAME}/' [nextflow.config]='s/\\{\\{assembly_flye_hybrid_version\\}\\}/${CI_COMMIT_REF_NAME}/'"
+    FARM_FILE_SED: "[main.nf]='s/nextflow +run +(.|main.nf)/${FARM_NAME}/' [nextflow.config]='s/\\{\\{assembly_flye_long_read_version\\}\\}/${CI_COMMIT_REF_NAME}/'"
     FARM_FILE_RENAME: "[assembly_flye_long_read.sh]='${FARM_NAME}'"
 
 # there's no docker build in this repo so disable container scan
