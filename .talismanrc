@@ -1,0 +1,25 @@
+threshold: medium
+fileignoreconfig:
+- filename: tests/modules/quast.summary.nf.test.snap
+  checksum: 21d11e2594811ea7f13383fc7bd63d1e3b3053ffdf095d691e34a52263a732c0
+- filename: tests/modules/racon.nf.test.snap
+  checksum: 28dfd09afeea0aa12a6adf6f91f072d8f09ff4e765068f9d5c9f021d1568caf8
+- filename: tests/modules/samtools.index_assembly.nf.test.snap
+  checksum: 4c54575bec1556562433890c3dd79466f88d25c52419c701fb3f4b59ab18faa8
+- filename: tests/modules/seqtk.nf.test.snap
+  checksum: d3cca66677cee37b2998d48046146aab09ecb9d6ab6daa8f4d481ced805fadf8
+- filename: tests/modules/bcftools.nf.test.snap
+  checksum: d2f4e0bf1c1c94c40c61d37452cd740a3de543f17c3d9f48ad72532ef25f1d2f
+- filename: tests/modules/flye.nf.test.snap
+  checksum: ab8d50be75832e4cc23a555cbcc4fcdcff6650a435b13796fc6f400f618b9468
+- filename: tests/modules/clair3.nf.test.snap
+  checksum: b97b14067014d91978982717d1b9f5e1757c77c9ecc416a5a2447f5e58002a97
+- filename: tests/modules/medaka.nf.test.snap
+  checksum: ff913d965a890b4d593f76dc780e65241afa137a658678fc3b8a93e9bb75da73
+- filename: tests/modules/samtools.process_read_mapping.nf.test.snap
+  checksum: 4db03244fe6e3c36b9ee884d2325631e2b1ac0358c071ff78dee788e3625fcbf
+- filename: tests/modules/nanoq.nf.test.snap
+  checksum: 409e332a69c31679b3cde6cee8712f8080873c2dcfac57f1fcc2d4d6bc0a8128
+- filename: tests/modules/quast.quast.nf.test.snap
+  checksum: d4c010a5c9082d3b4fa4dc0583ede89177fe4acd48f8dac01381090f70697613
+version: "1.0"

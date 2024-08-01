@@ -5,3 +5,7 @@ work
 tests/test_data/
 nextflow_results/
 results/
+.gitlab-ci-local/
+.gitlab-ci-local-env
+.gitlab-ci-local-variables.yml
+talisman_report

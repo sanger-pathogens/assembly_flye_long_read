@@ -1,0 +1,34 @@
+#%Module1.0#####################################################################
+##
+## Parasites and Microbes Assembly Flye Long Read {{version}}
+##
+
+# help setup
+proc ModulesHelp { } {
+  global version modroot
+
+  puts stderr "Custom deployment managed by pathogen informatics: {{path}}"
+  puts stderr "Executables:"
+  puts stderr "\tassembly-flye-long-read"
+  puts stderr "Home page: {{repo_url}}"
+}
+
+# Whatis setup
+module-whatis "Custom deployment managed by pathogen informatics:{{path}}"
+module-whatis "Executables:"
+module-whatis "assembly-flye-long-read"
+
+# Load prerequisite modules
+module switch nextflow
+module switch ISG/singularity
+
+# Load message
+if { [ module-info mode load ] } {
+    puts stderr "\tModule loaded. For more information run 'module help assembly-flye-long-read/{{version}}' or check https://ssg-confluence.internal.sanger.ac.uk/display/PaMI/Flye+long+read+assembly+pipeline."
+}
+
+# Conflicts
+conflict assembly-flye-long-read
+
+# Add wrappers to PATH
+prepend-path PATH "{{path}}/assembly-flye-long-read"
